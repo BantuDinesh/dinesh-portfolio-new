@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Lightbulb, Rocket, Target } from "lucide-react";
-import portrait from "@/assets/dinesh-portrait.jpg";
+import portrait from "@/assets/dinesh.png";
 
 const highlights = [
   {

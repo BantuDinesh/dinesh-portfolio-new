@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Linkedin, Github, Send, MapPin } from "lucide-react";
 import { toast } from "sonner";
+import emailjs from "@emailjs/browser";
 
 export const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -10,9 +11,27 @@ export const Contact = () => {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSending(true);
-    await new Promise((r) => setTimeout(r, 800));
-    toast.success("Message sent! I'll get back to you within 24h.");
-    setForm({ name: "", email: "", message: "" });
+
+    try {
+      await emailjs.send(
+        "service_n3e7qwm", // EmailJS dashboard la irukum
+        "template_saho79e", // template id
+        {
+          from_name: form.name,
+          from_email: form.email,
+          message: form.message,
+        },
+        "7E0fdH3UJeeWWDhwq", // account public key
+      );
+
+      toast.success("Message sent successfully 🚀");
+      setForm({ name: "", email: "", message: "" });
+    } catch (error) {
+      console.log("error", error);
+      toast.error("Failed to send message ❌");
+      console.error(error);
+    }
+
     setSending(false);
   };
 
@@ -54,8 +73,8 @@ export const Contact = () => {
               {
                 icon: Mail,
                 label: "Email",
-                value: "dinesh@example.com",
-                href: "mailto:dinesh@example.com",
+                value: "dineshslm1110@gmail.com",
+                href: "mailto:dineshslm1110@gmail.com",
               },
               {
                 icon: Linkedin,
@@ -66,7 +85,7 @@ export const Contact = () => {
               {
                 icon: Github,
                 label: "GitHub",
-                value: "@dinesh-dev",
+                value: "@dineshkumar-dev",
                 href: "https://github.com",
               },
               {
